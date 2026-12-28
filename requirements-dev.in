@@ -1,5 +1,2 @@
-black==24.3.0
+black==26.10.1
 coverage
-typed_ast
-typing_extensions
-tomli
