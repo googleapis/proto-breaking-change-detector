@@ -23,7 +23,7 @@ jobs:
     runs-on: ubuntu-24.04
     strategy:
       matrix:
-        python-version: ["3.9", "3.10", "3.11", "3.12"]
+        python-version: ["3.10", "3.11", "3.12"]
 
     steps:
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -38,8 +38,6 @@ jobs:
         git submodule init
         git submodule update
     - name: Lint with Black
-      # black 26 requires Python >=3.10.
-      if: matrix.python-version != '3.9'
       run: |
         # stop the build if there are Python syntax errors or undefined names
         python -m black . --check
